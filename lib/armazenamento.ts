@@ -1,6 +1,6 @@
 import "server-only";
-import { get, put } from "@vercel/blob";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { del, get, put } from "@vercel/blob";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import type { Agendamento } from "./horario";
 
 const ARQUIVO = "agendamento.json";
@@ -33,4 +33,12 @@ export async function salvarAgendamento(agendamento: Agendamento) {
     allowOverwrite: true,
     contentType: "application/json",
   });
+}
+
+export async function apagarAgendamento() {
+  if (local) {
+    await rm(`.dados/${ARQUIVO}`, { force: true });
+    return;
+  }
+  await del(ARQUIVO);
 }

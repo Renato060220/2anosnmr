@@ -1,7 +1,8 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { abrirSessao, fecharSessao, senhaCorreta } from "@/lib/sessao";
+import { apagarAgendamento } from "@/lib/armazenamento";
+import { abrirSessao, fecharSessao, senhaCorreta, sessaoValida } from "@/lib/sessao";
 
 export async function entrar(_anterior: { erro?: string }, form: FormData): Promise<{ erro?: string }> {
   if (!senhaCorreta(String(form.get("senha") ?? ""))) {
@@ -14,5 +15,10 @@ export async function entrar(_anterior: { erro?: string }, form: FormData): Prom
 
 export async function sair() {
   await fecharSessao();
+  redirect("/admin");
+}
+
+export async function apagar() {
+  if (await sessaoValida()) await apagarAgendamento();
   redirect("/admin");
 }

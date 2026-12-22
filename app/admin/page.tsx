@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { lerAgendamento } from "@/lib/armazenamento";
 import { FUSO, dataPorExtenso, fimDe, saudacao } from "@/lib/horario";
 import { sessaoValida } from "@/lib/sessao";
-import { sair } from "./actions";
+import { apagar, sair } from "./actions";
 import Entrada from "./entrada";
 
 export const metadata: Metadata = { title: "Admin: massagem da Júlia" };
@@ -37,6 +37,9 @@ export default async function Admin() {
                   }).format(new Date(agendamento.marcadoEm))}
                   .
                 </p>
+                <form action={apagar}>
+                  <button className="secundario">Apagar horário</button>
+                </form>
               </section>
             ) : (
               <p className="convite">
