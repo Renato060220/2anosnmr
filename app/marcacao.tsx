@@ -2,6 +2,7 @@
 
 import { useActionState, useState } from "react";
 import { ABRE, DURACAO, FECHA, dataPorExtenso, fimDe, formatarHora } from "@/lib/horario";
+import { ChuvaDeCoracoes } from "./coracoes";
 import { marcar, type Resultado } from "./actions";
 
 type Horario = { data: string; inicio: string };
@@ -29,6 +30,7 @@ export default function Marcacao({ atual, hoje }: { atual: Horario | null; hoje:
   if (marcado && !editando) {
     return (
       <section className="marcado" role="status">
+        {resultado.salvo && <ChuvaDeCoracoes />}
         <p>Sua massagem está marcada para</p>
         <p className="quando">
           {dataPorExtenso(marcado.data)}, das {marcado.inicio} às {fimDe(marcado.inicio)}.
@@ -42,7 +44,7 @@ export default function Marcacao({ atual, hoje }: { atual: Horario | null; hoje:
 
   return (
     <form action={enviar}>
-      <p className="convite">Quando você tem 2 horas livres para uma massagem?</p>
+      <p className="convite">Seu presente é uma massagem de 2 horas. Quando você está livre?</p>
 
       <div className="campo">
         <label htmlFor="data">Dia</label>
@@ -79,7 +81,7 @@ export default function Marcacao({ atual, hoje }: { atual: Horario | null; hoje:
           ))}
         </div>
         <p id="dica" className="dica">
-          Arraste a barra até o seu horário.
+          Arraste o coração até o seu horário.
         </p>
         <input type="hidden" name="inicio" value={inicio} />
       </div>

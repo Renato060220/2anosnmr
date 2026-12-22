@@ -1,6 +1,6 @@
 * { box-sizing: border-box; margin: 0; }
 
-.manha { --fundo: #c4def2; --tinta: #12314a; --destaque: #ffd23f; --trilho: #a3c8e3; color-scheme: light; }
+.manha { --fundo: #c4def2; --tinta: #12314a; --destaque: #f2688f; --trilho: #a3c8e3; color-scheme: light; }
 .tarde { --fundo: #f9cd62; --tinta: #47173a; --destaque: #e0457b; --trilho: #e9b440; color-scheme: light; }
 .noite { --fundo: #2a2156; --tinta: #eee8ff; --destaque: #f2a5cb; --trilho: #453a7d; color-scheme: dark; }
 
@@ -114,3 +114,33 @@ button:disabled { opacity: 0.6; cursor: wait; }
 .escala span:last-child { justify-content: flex-end; }
 
 .admin .quando::first-letter { text-transform: uppercase; }
+
+.namoro { position: relative; isolation: isolate; overflow: hidden; }
+.namoro .conteudo { position: relative; }
+.parabens { margin-top: 1.25rem; font-size: clamp(1.5rem, 6vw, 2.25rem); font-weight: 600; line-height: 1.15; max-width: 20ch; }
+.parabens + form .convite, .parabens + .marcado { margin-top: 1rem; }
+
+.par { display: block; width: 8.5rem; margin-top: 1.5rem; overflow: visible; }
+.par .cheio { fill: var(--destaque); }
+.par .contorno { fill: none; stroke: var(--tinta); stroke-width: 4; stroke-linejoin: round; }
+
+@media (min-width: 64rem) {
+  .namoro .conteudo { position: static; }
+  .par { position: absolute; top: 50%; right: 6vw; width: 34vw; max-width: 34rem; margin: 0; translate: 0 -50%; }
+  .par .contorno { stroke-width: 2; }
+}
+
+/* Coração dentro da janela de 2h. */
+.namoro input[type="range"] {
+  --coracao: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 96'%3E%3Cpath fill='%23331a4d' d='M50 88C20 66 6 50 6 32 6 18 17 8 30 8c9 0 16 5 20 13C54 13 61 8 70 8c13 0 24 10 24 24 0 18-14 34-44 56Z'/%3E%3C/svg%3E") center / 1.5rem no-repeat;
+}
+.namoro input[type="range"]::-webkit-slider-thumb { background: var(--destaque) var(--coracao); }
+.namoro input[type="range"]::-moz-range-thumb { background: var(--destaque) var(--coracao); }
+
+.chuva { position: fixed; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; }
+.chuva svg { position: absolute; top: 100%; fill: var(--destaque); animation: subir 3.5s ease-out both; }
+@keyframes subir {
+  70% { opacity: 1; }
+  to { transform: translateY(-115vh) rotate(20deg); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .chuva { display: none; } }
