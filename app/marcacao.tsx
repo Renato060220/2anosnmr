@@ -44,7 +44,7 @@ export default function Marcacao({ atual, hoje }: { atual: Horario | null; hoje:
 
   return (
     <form action={enviar}>
-      <p className="convite">Seu presente é uma massagem de 2 horas. Quando você está livre?</p>
+      <p className="convite">Seu presente é uma massagem. Quando você está livre?</p>
 
       <div className="campo">
         <label htmlFor="data">Dia</label>
