@@ -1,16 +1,8 @@
-# Massagem da Júlia
+# 2 anos
 
-- `/`: a Júlia escolhe o dia e uma janela de 2 horas.
-- `/admin`: mostra o horário marcado, protegido por senha.
+Página que a Júlia abre pelo QR code: o voucher de presente e as instruções do spa.
 
-O horário fica em um arquivo privado no Vercel Blob. Rodando localmente, fica em `.dados/`.
+O repositório é público, então a imagem do voucher fica criptografada em `voucher.enc`.
+A chave é a variável `VOUCHER_KEY`, configurada na Vercel.
 
-## Rodar
-
-    npm install
-    ADMIN_PASSWORD=teste npm run dev
-
-## Variáveis na Vercel
-
-- `ADMIN_PASSWORD`: senha do `/admin`.
-- As do Blob são criadas ao conectar o armazenamento (privado) ao projeto.
+Para trocar o voucher: `VOUCHER_KEY=<chave> node scripts/criptografar.mjs voucher.png`

@@ -5,8 +5,8 @@ import "./globals.css";
 const fonte = Gabarito({ subsets: ["latin"], variable: "--fonte" });
 
 export const metadata: Metadata = {
-  title: "2 anos: a massagem da Júlia",
-  description: "Escolha o dia e o horário da sua massagem.",
+  title: "Júlia, seu presente de 2 anos",
+  description: "Um voucher para você.",
   robots: { index: false, follow: false },
 };
 

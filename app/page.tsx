@@ -1,28 +1,63 @@
 import { connection } from "next/server";
-import { lerAgendamento } from "@/lib/armazenamento";
-import { agoraEmSaoPaulo, saudacao } from "@/lib/horario";
-import { ParDeCoracoes } from "./coracoes";
-import Marcacao from "./marcacao";
+import { saudacao } from "@/lib/saudacao";
+import { ChuvaDeCoracoes } from "./coracoes";
 
 export default async function Pagina() {
   await connection();
-  const { periodo, texto } = saudacao();
-  const atual = await lerAgendamento();
 
   return (
-    <main className={`tela namoro ${periodo}`}>
-      <div className="conteudo">
-        <h1>
-          {texto},<br />
-          Júlia!
-        </h1>
-        <ParDeCoracoes />
+    <main>
+      <ChuvaDeCoracoes />
+      <header>
+        <h1>{saudacao()}, Júlia!</h1>
         <p className="parabens">Parabéns pelos nossos 2&nbsp;anos de namoro!</p>
-        <Marcacao
-          atual={atual && { data: atual.data, inicio: atual.inicio }}
-          hoje={agoraEmSaoPaulo().data}
+      </header>
+
+      <div className="voucher">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/voucher"
+          width={1250}
+          height={1750}
+          fetchPriority="high"
+          alt="Voucher presente do Natuzen Spa Deluxe para Júlia: Spa Day com massagem relaxante de 50 minutos. Válido até 22/01/2027."
         />
+        <a className="botao" href="/voucher" download="voucher-julia.png">
+          Salvar voucher
+        </a>
       </div>
+
+      <section className="instrucoes">
+        <h2>Seu atendimento foi finalizado! ✅💚</h2>
+        <ul>
+          <li>
+            Temos uma tolerância de até 10 minutos após o horário agendado. Após, seu agendamento
+            será desmarcado automaticamente.
+          </li>
+          <li>
+            Vestimentas: venha como se sentir mais confortável. Biquíni, peça íntima, sunga ou
+            shorts. Durante o atendimento são disponibilizadas toalhas.
+          </li>
+          <li>
+            Possuímos cerca de 50 vagas de estacionamento: frente, lateral e atrás da galeria.
+          </li>
+        </ul>
+
+        <p className="aviso">
+          🚨 Um dia antes te enviaremos uma confirmação do atendimento.{" "}
+          <strong>É necessário que você confirme.</strong>
+        </p>
+
+        <p>Prezados(as),</p>
+        <p>
+          Em caso de cancelamento após a confirmação da compra, o reembolso realizado será de 50% do
+          valor pago, conforme nossa política interna.
+        </p>
+        <p>
+          Agradecemos pela compreensão e seguimos à disposição para ajudar da melhor forma possível.
+          ✨
+        </p>
+      </section>
     </main>
   );
 }

@@ -1,16 +1,6 @@
 const CORACAO =
   "M50 88C20 66 6 50 6 32 6 18 17 8 30 8c9 0 16 5 20 13C54 13 61 8 70 8c13 0 24 10 24 24 0 18-14 34-44 56Z";
 
-/** Dois corações entrelaçados, um para cada ano. */
-export function ParDeCoracoes() {
-  return (
-    <svg className="par" viewBox="0 0 170 125" aria-hidden="true">
-      <path d={CORACAO} transform="rotate(-12 50 50) translate(4 12)" className="cheio" />
-      <path d={CORACAO} transform="translate(66 22) rotate(12 50 50)" className="contorno" />
-    </svg>
-  );
-}
-
 // Posição (%), tamanho (rem) e atraso (s) fixos: a mesma chuva no servidor e no navegador.
 const CHUVA = [
   [4, 2, 0], [12, 3.2, 0.5], [21, 1.6, 0.2], [30, 2.6, 0.9], [38, 2, 0.1], [47, 3.4, 0.6],
